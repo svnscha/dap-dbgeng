@@ -55,7 +55,7 @@ that tooling first - readable flow inspection is part of this workflow.
 
 This adapter's behavior is shaped by dbgeng thread-affinity, so ordering and teardown
 bugs usually live at thread boundaries. Keep these in mind when reading a trace (see
-`.claude/rules/threading.md`):
+"Architecture notes (threading)" in the root `AGENTS.md`):
 
 - The DAP transport runs on the main thread; all engine work runs on one dispatcher
   thread (`util::debugger_session_dispatcher`).
@@ -152,7 +152,7 @@ bugs usually live at thread boundaries. Keep these in mind when reading a trace 
 - If the trace points to a race, fix it at the behavior boundary (the dispatcher /
   event callback / pending-stopped gate) instead of only asserting one ordering in a
   test. Note that the replay matcher already tolerates `thread`-event reordering and
-  surplus thread events (see `.claude/rules/testing.md`), so a real ordering bug must be
+  surplus thread events (see `tests/AGENTS.md`), so a real ordering bug must be
   visible in the non-thread message order.
 - If a test passes but the user's live run still fails, trust the live evidence.
 - If the fix needs broad refactoring, split it: a minimal behavioral repair first, a
