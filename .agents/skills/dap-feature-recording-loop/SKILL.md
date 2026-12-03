@@ -84,7 +84,7 @@ pwsh scripts/Normalize-DapRecording.ps1 recordings/<scenario>.session.json tests
 - Run with `--gtest_repeat` (5+); a pass that needed the harness's built-in
   retry is a flake to investigate, not a pass. Precedent: recorded thread-exit
   events are not reliably delivered at process teardown - that class belongs in
-  the matcher's tolerance (see `.claude/rules/testing.md`), not in looser test
+  the matcher's tolerance (see `tests/AGENTS.md`), not in looser test
   assertions.
 - Adjust the `TEST(Replay, ...)` assertions to the recorded shape when the real
   client's traffic differs from expectations (e.g. the hex editor probes

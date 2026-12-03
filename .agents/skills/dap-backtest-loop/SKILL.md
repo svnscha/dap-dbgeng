@@ -10,8 +10,9 @@ exposes -> keep the trace as a fixture**. A feature is back-tested when a
 recorded session proves it works against a real target and a replay test locks
 that behavior in.
 
-The harness is `C:\Users\svnscha\Code\dap-dbgeng-rc` (`uv run dap-dbgeng-rc run
-<scenario>`). Scenarios live in `src/dapdbgeng_rc/scenarios/`.
+The harness is the `dap-dbgeng-rc` repository, checked out next to this one
+(`uv run dap-dbgeng-rc run <scenario>`). Scenarios live in
+`src/dapdbgeng_rc/scenarios/`.
 
 ## What can and cannot run in parallel
 
@@ -69,27 +70,18 @@ npm run matrix   # the coverage page is generated from fixtures
 
 A failing trace is evidence, not a fixture. Fix the adapter, re-record.
 
-## Bugs this has already found
+## Failure shapes to look for
 
-Keep these in mind - the same shapes recur:
+- **A blocking engine wait with no way out.** Kernel `WaitForEvent` rejects a
+  finite timeout with `E_NOTIMPL` (0x80004001), so a target that never answers
+  holds the dispatcher thread. Unblock such waits with `SetInterrupt` (the one
+  cross-thread-safe call) or by ending the session, not with a timeout argument.
+- **Errors that lose their reason.** Every catch site reports the failure
+  through `debugger_session_dispatcher::unwrap_failure_message`, never a bare
+  "Failed to handle command: X".
 
-- **Kernel attach can hang forever.** `attach_kernel` ends in
-  `WaitForEvent(INFINITE)`; a target that never answers hangs the attach
-  request and holds the dispatcher thread, with no feedback and no way to stop
-  the session. It cannot be fixed with a timeout argument: kernel
-  `WaitForEvent` rejects a finite timeout with `E_NOTIMPL` (0x80004001). A fix
-  has to unblock the wait another way - a watchdog calling `SetInterrupt`
-  (documented as the one cross-thread-safe call) or ending the session.
-- **Handler errors reached the user as "Failed to handle command: X".** The
-  catch-all in `dap_server.cpp` discarded the reason; it now unwraps through
-  `debugger_session_dispatcher::unwrap_failure_message`, as the individual
-  handlers already did. Any new catch site should do the same.
+## Choosing what to back-test
 
-## Coverage gaps to work through
-
-Checked against `docs/development/request-coverage.md`:
-
-- **no kernel fixture exists at all** - the headline feature has zero replay
-  coverage,
-- `pause`, `modules`, `source` are implemented and never exercised,
-- nothing covers `processName` attach or launch through a process server.
+Pick targets from `docs/development/request-coverage.md`: requests that are
+implemented but exercised by no fixture come first, then attach and launch
+variants no recorded session covers.

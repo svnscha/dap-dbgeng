@@ -1,14 +1,9 @@
----
-paths:
-  - "docs/**"
----
-
 # Documentation (user guide) authoring
 
 Authoring rules for the user guide under `docs/`. Keep edits consistent with what
 is already there; the current length, phrasing, and tone are the target. The
 repo-wide Markdown typography rules (plain hyphens, no emojis) also apply here, see
-`markdown.md`.
+"Markdown typography" in the root `AGENTS.md`.
 
 The guide is a usage guide. Keep it short and scenario-first.
 

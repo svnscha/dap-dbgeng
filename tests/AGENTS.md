@@ -1,11 +1,6 @@
----
-paths:
-  - "tests/**"
-  - "test-targets/**"
-  - "scripts/Normalize-DapRecording.ps1"
----
-
 # Testing
+
+Applies to `tests/`, `test-targets/` and `scripts/Normalize-DapRecording.ps1`.
 
 - `npm test` runs two ctest entries: the unit/integration tests, and the out-of-process `Replay`
   suite. Live integration + replay need `dbgeng.dll` and the built `test-targets` debuggees; they
